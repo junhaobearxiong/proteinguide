@@ -1,0 +1,12 @@
+sampler_name: default
+dataset_name: pabp
+output_dir: outputs/generated/
+run_name: pabp
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  x1_temp: 0.7
+  num_steps: null
+  full_length_input: false
+metrics_config_path: configs/metrics/pabp.yaml

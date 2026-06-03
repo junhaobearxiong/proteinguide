@@ -1,0 +1,22 @@
+output_dir: "outputs/generated/baselines/esm_default"
+
+sampler_name: "esm_default"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  # You can specify multiple configurations to run sequentially
+  - x1_temp: 0.7
+    max_batch_size: 96
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/cath_code_frequency_groups.pkl"
+
+# Generation tasks
+generation:
+  # Class-level generation
+  - level: "custom"
+    codes: ["1", "2", "3"]
+    samples_per_code: 10000

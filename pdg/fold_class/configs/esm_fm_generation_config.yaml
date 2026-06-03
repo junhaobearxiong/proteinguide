@@ -1,0 +1,56 @@
+output_dir: "outputs/generated/baselines/esm_fm"
+
+sampler_name: "esm_fm"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 0
+    max_batch_size: 80
+  - x1_temp: 0.5
+    dt: 0.005
+    stochasticity: 0
+    max_batch_size: 80
+  - x1_temp: 0.3
+    dt: 0.005
+    stochasticity: 0
+    max_batch_size: 80
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 2
+    max_batch_size: 80
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 5
+    max_batch_size: 80
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 10
+    max_batch_size: 80
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 20
+    max_batch_size: 80
+  - x1_temp: 0.7
+    dt: 0.005
+    stochasticity: 40
+    max_batch_size: 80
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/fold_classifier/selected_cath_codes.json"
+
+# Generation tasks
+generation:
+  # Architecture-level generation
+  - level: "A"
+    codes: "all" 
+    samples_per_code: 50
+  
+  # Topology-level generation
+  - level: "T"
+    codes: "all"
+    samples_per_code: 50

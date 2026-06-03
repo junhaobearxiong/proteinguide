@@ -1,0 +1,17 @@
+sampler_name: sft
+dataset_name: ube4b
+output_dir: outputs/generated/
+run_name: ube4b_holdout_0.000-0.995_sftp_0.95-1.00_step_684
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  x1_temp: 0.7
+  num_steps: null
+  full_length_input: false
+metrics_config_path: configs/metrics/ube4b.yaml
+sft:
+  run_dir: outputs/fitness_sft_ube4b/20251215_121226_lora_holdout_0.000-0.995_sftp_0.95-1.00_ube4b
+  # adapter_dir_mode: latest
+  adapter_dir_mode: from_step
+  adapter_step: 684

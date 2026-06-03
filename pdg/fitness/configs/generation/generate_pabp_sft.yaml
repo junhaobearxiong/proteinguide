@@ -1,0 +1,19 @@
+sampler_name: sft
+dataset_name: pabp
+output_dir: outputs/generated/
+run_name: pabp_holdout_0.000-0.995_sftp_0.95-1.00
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  x1_temp: 0.7
+  num_steps: null
+  full_length_input: false
+metrics_config_path: configs/metrics/pabp.yaml
+sft:
+  run_dir: outputs/fitness_sft_pabp/20251215_121104_lora_holdout_0.000-0.995_sftp_0.95-1.00_pabp # outputs/fitness_sft_pabp/20251119_122330_lora_sftp_0.90-1.00_pabp
+  # adapter_dir_mode: latest
+  adapter_dir_mode: from_step
+  adapter_step: 714
+
+#  outputs/fitness_sft_pabp/20251119_122330_lora_sftp_0.90-1.00_pabp

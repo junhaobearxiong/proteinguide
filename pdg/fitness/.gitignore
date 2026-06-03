@@ -1,0 +1,13 @@
+cursor_context
+data
+outputs
+checkpoints
+tmp
+bash_scripts
+lora_adapter
+figures
+
+*.ipynb_checkpoints
+*.ipynb
+*.zip
+*.tar.gz

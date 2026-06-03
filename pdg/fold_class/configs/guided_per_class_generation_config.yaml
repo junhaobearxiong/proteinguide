@@ -1,0 +1,36 @@
+output_dir: "outputs/generated/guided_per_class"
+
+sampler_name: "guided_per_class"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  # You can specify multiple configurations to run sequentially
+  - dt: 0.005
+    stochasticity: 20
+    x1_temp: 0.3
+    guide_temp: 0.01
+    max_batch_size: 80
+    sum_level: false
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/fold_classifier/selected_cath_codes.json"
+
+# Per-class classifier checkpoints
+per_class_ckpt_search:
+  runs_base_dir: outputs/fold_classifier_per_class
+  search_suffix: null
+
+# Generation tasks
+generation:  
+  # Architecture-level generation
+  - level: "A"
+    codes: "all" 
+    samples_per_code: 100
+  
+  # Topology-level generation
+  - level: "T"
+    codes: "all"
+    samples_per_code: 100

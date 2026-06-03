@@ -1,0 +1,27 @@
+sampler_name: guided
+dataset_name: creilov
+output_dir: outputs/generated/
+run_name: creilov_large_joint_holdout_0.999_ystar_3.8_guidetemp_0.1
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  full_length_input: false
+  x1_temp: 0.7
+  dt: 0.01
+  stochasticity: 0
+  guide_temp: 0.1
+  use_tag: true
+  y_star: 3.8
+  predictor_run_dir: outputs/predictors_creilov/20251214_130550_holdout_0.000-0.999_joint_predictor_creilov_mlp_noisy # outputs/predictors_creilov/20251118_152701_joint_predictor_creilov_mlp_noisy_ntrain_2000
+  predictor_type: mlp
+  joint_predictor_schedule:
+    regression:
+      - t_min: 0.0
+        t_max: 1.0
+        weight: 1.0
+    classification:
+      - t_min: 0.0
+        t_max: 1.0
+        weight: 1.0
+metrics_config_path: configs/metrics/creilov_large.yaml

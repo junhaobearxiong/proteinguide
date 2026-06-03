@@ -1,0 +1,3 @@
+[submodule "pdg/fold_class/proteina"]
+	path = pdg/fold_class/proteina
+	url = https://github.com/NVIDIA-Digital-Bio/proteina.git

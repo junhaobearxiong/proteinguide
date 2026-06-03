@@ -1,0 +1,64 @@
+seed: 42
+run_name: null
+# resume_ckpt_path: outputs/joint_predictors_pabp/20251104_120000_joint_predictor_pabp_mlp_clean/checkpoints/member_0/epoch=89-step=3060.ckpt
+# resume_weights_only: true
+
+data:
+  name: pabp_ntrain_2000
+  processed_path: pdg/fitness/data/pabp_processed.csv
+  overwrite_cache: false
+  tokenizer: default
+  ood_fasta_path: pdg/fitness/outputs/generated/default/20251104_120603_pabp_large/sequences_mf_1_00.fasta
+  train_ood_fraction: 0.2  # Fraction of OOD sequences in training batches
+
+splits:
+  holdout: true
+  train_frac: 0.9
+  val_frac: 0.1
+  percentile: [0.0, 0.995]
+  min_mutant_dist: 0
+  top_quantile: 1
+  holdout_val_max_samples: 2000
+  train_max_samples: 2000
+
+model:
+  variance_prediction_type: "mean_only"  # JointPredictor only supports mean_only
+  predictor_type: mlp
+  mlp:
+    input_dim: 2016  # len * 21
+    num_layers: 2
+    hidden_dim: 400
+    dropout_rate: 0.1
+  L: 96  # sequence length
+  num_classes: 21  # 20 + 1 for the mask token
+
+training:
+  ensemble_size: 5
+  noisy_input: true  # Set to True to train a noisy predictor
+  loss_weight_mse: 0.5  # Weight for MSE loss
+  loss_weight_ce: 0.5  # Weight for CE loss
+  optimizer:
+    lr: 1e-3
+    weight_decay: 1e-2
+    warmup_ratio: 0.1
+
+trainer:
+  batch_size: 1024
+  full_batch_gradient: false
+  accumulate_grad_batches: 1
+  output_dir: outputs/predictors_pabp
+  wandb_project: pdg_fitness_predictors_pabp
+  wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+  max_epochs: 500
+  min_steps: 1000
+  accelerator: gpu
+  devices: 1
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  early_stopping: false
+  patience: 10
+  save_every_n_epochs: 10  # checkpointing frequency
+  monitor: test/val_loss  # Monitor total loss (MSE + CE)
+  monitor_mode: min
+  save_top_k: 1
+

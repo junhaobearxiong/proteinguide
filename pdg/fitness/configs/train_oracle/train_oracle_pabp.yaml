@@ -1,0 +1,54 @@
+# example_predictor_config.yaml
+seed: 42
+run_name: null
+
+data:
+  name: pabp
+  processed_path: pdg/fitness/data/pabp_processed.csv
+  overwrite_cache: false
+  tokenizer: default
+
+splits:
+  percentile: [0.0, 1.0]
+  holdout: false
+  train_frac: 0.9
+  val_frac: 0.1
+
+model:
+  predictor_type: mlp
+  variance_prediction_type: "mean_only" # "mean_only", "hetero_var", "homo_var"
+  mlp:
+    input_dim: 2016  # len * 21
+    num_layers: 2
+    hidden_dim: 400
+    dropout_rate: 0.1
+  sigma_noised: 1.0
+  num_classes: 21  # 20 + 1 for the mask token
+
+training:
+  ensemble_size: 5
+  noisy_input: False # Set to True to train a noisy predictor
+  optimizer:
+    lr: 1e-3
+    weight_decay: 1e-2
+    warmup_ratio: 0.1
+  # resume_from_checkpoint: "/path/to/checkpoint.ckpt" # Optional
+
+trainer:
+  batch_size: 1024
+  accumulate_grad_batches: 1
+  output_dir: outputs/predictors_pabp
+  wandb_project: pdg_fitness_predictors_pabp
+  wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+  max_epochs: 100
+  min_steps: 1000
+  accelerator: gpu
+  devices: 1
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  early_stopping: false
+  patience: 5
+  save_every_n_epochs: 5  # checkpointing frequency
+  monitor: test/val_spearmanr
+  monitor_mode: max
+  save_top_k: 1

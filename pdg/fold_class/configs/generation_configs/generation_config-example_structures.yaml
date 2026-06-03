@@ -1,0 +1,31 @@
+output_dir: "outputs/generated/guided"
+
+sampler_name: "guided"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  # You can specify multiple configurations to run sequentially
+  - dt: 0.005
+    stochasticity: 20
+    x1_temp: 0.3
+    guide_temp: 0.01
+    max_batch_size: 96
+    sum_level: false
+
+
+# Model configs
+models:
+  fold_classifier_path: "pretrained_weights/noisy_fold_classifier.ckpt"
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/cath_code_frequency_groups.pkl"
+
+# Generation tasks
+generation:
+  # Specific generation
+  - level: "custom"
+    codes: ["1.10", "1.25", "2.60.40", "2.60", "2.60.120", "3.40", "2.115", "3.30.70", "2.80", "2.40.50"]
+    samples_per_code: 100

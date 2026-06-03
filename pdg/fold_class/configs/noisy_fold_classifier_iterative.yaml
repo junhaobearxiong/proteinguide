@@ -1,0 +1,39 @@
+# Training config for train_noisy_fold_classifier_iterative.py
+
+run_name: "10162025-all_original"
+
+# Required paths (relative to pdg/fold_class)
+generated_dir: outputs/generated/guided/generation_20251015_151141/dt_0.005-x1_temp_0.3-guide_temp_0.01-stochasticity_20
+clean_ckpt_path: outputs/fold_classifier/03312025/checkpoints/epoch=70-step=26057.ckpt
+noisy_init_ckpt_path: outputs/fold_classifier/04012025_noisy/checkpoints/epoch=146-step=53949.ckpt
+output_dir: outputs/fold_classifier/
+
+# Optional paths (relative to pdg/fold_class)
+original_tokens_dir: data/fold_classifier/esm_structure_tokens
+cath_root_dir: data/cathdata
+cache_dir: null  # default: <generated_dir>/esm_structure_tokens_cache
+
+# Trainer / optimization
+batch_size: 32
+learning_rate: 1.0e-5
+weight_decay: 0.01
+warmup_steps: 1000
+max_epochs: 1000
+gradient_clip_val: 1.0
+save_every_n_train_steps: 1000
+accumulate_grad_batches: 4
+num_workers: 4
+accelerator: gpu
+devices: 1
+precision: 32-true
+deterministic: true
+
+seed: 42
+wandb_project: cath-classifier
+wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+debug: false
+
+# Optional: randomly subsample N original ids (matched by class), 0 = keep all
+sample_num_original: 20000
+
+

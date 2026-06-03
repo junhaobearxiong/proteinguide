@@ -1,0 +1,33 @@
+sampler_name: guided
+dataset_name: pabp
+output_dir: outputs/generated/
+run_name: pabp_joint_holdout_0.995_ystar_-1_guide_temp_0.1_reg_start_at_0.5_ntrain_2000
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  # structure_cif_path: pdg/fitness/data/structures/pabp_af3.cif
+  full_length_input: false
+  x1_temp: 0.7
+  dt: 0.01
+  stochasticity: 0
+  guide_temp: 0.1
+  use_tag: true
+  y_star: -1
+  predictor_run_dir: outputs/predictors_pabp/20251215_132243_holdout_0.000-0.995_joint_predictor_pabp_ntrain_2000_mlp_noisy # outputs/predictors_pabp/20251118_172518_joint_predictor_pabp_ntrain_2000_mlp_noisy
+  predictor_type: mlp
+  joint_predictor_schedule:
+    regression:
+      - t_min: 0.0
+        t_max: 0.5
+        weight: 0.0
+      - t_min: 0.5
+        t_max: 1.0
+        weight: 1.0
+    classification:
+      - t_min: 0.0
+        t_max: 1.0
+        weight: 1.0
+  return_trajectory: true
+  save_every_n_step: 5
+metrics_config_path: configs/metrics/pabp.yaml

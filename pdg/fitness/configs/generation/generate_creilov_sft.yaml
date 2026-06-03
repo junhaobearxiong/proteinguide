@@ -1,0 +1,18 @@
+sampler_name: sft
+dataset_name: creilov
+output_dir: outputs/generated/
+run_name: creilov_large_holdout_0.999_best_nll
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  x1_temp: 0.7
+  num_steps: null
+metrics_config_path: configs/metrics/creilov_large.yaml
+sft:
+  run_dir: outputs/fitness_sft_creilov/20251214_125106_lora_holdout_0.000-0.999_sftp_0.95-1.00_creilov_large
+  # adapter_dir_mode: latest
+  adapter_dir_mode: from_step
+  adapter_step: 1652
+
+# outputs/fitness_sft_creilov/20251118_182003_lora_sftp_0.90-1.00_creilov_large #

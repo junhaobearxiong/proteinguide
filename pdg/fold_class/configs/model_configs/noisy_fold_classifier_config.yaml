@@ -1,0 +1,52 @@
+# CATH Classifier Config
+
+# Experiment
+run_name: "fold_classifier_noisy"
+noisy_input: true  # Set to True for training noisy classifier
+
+# Which checkpoint of the clean classifier to initialize at
+resume_ckpt_path: pretrained_weights/fold_classifier.ckpt
+
+# Paths
+data_dir: data/fold_classifier/esm_structure_tokens/
+output_dir: outputs/fold_classifier/
+cath_root_dir: data/cathdata/
+file_list: data/fold_classifier/esm_structure_tokens/file_names.txt
+
+# Data options
+in_memory: false
+batch_size: 128
+num_workers: 8
+
+# Model parameters
+d_model: 512
+nhead: 16
+num_encoder_layers: 5
+dropout: 0.2
+
+# CATH class counts
+num_c_classes: 5   # Class level
+num_a_classes: 43  # Architecture level
+num_t_classes: 1336  # Topology level
+
+# Training parameters
+learning_rate: 1.0e-4
+weight_decay: 0.01
+warmup_steps: 1000
+max_epochs: 300
+patience: 100
+gradient_clip_val: 1.0
+accumulate_grad_batches: 4
+precision: 32-true  # Options: 16-mixed, 32-true, 64, etc.
+save_every_n_train_steps: 1000
+
+# Hardware settings
+accelerator: gpu
+devices: 1
+
+# Miscellaneous
+seed: 42
+wandb: false
+wandb_project: cath-classifier
+wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+debug: false  # Fast dev run for debugging

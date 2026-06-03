@@ -1,0 +1,58 @@
+run_name: ube4b
+seed: 42
+wandb: true
+save_top_k: 1
+save_every_n_epochs: 10
+patience: 20
+debug: false
+
+data:
+  name: ube4b
+  processed_path: pdg/fitness/data/ube4b_processed.csv
+  overwrite_cache: false
+  tokenizer: esm3
+
+splits:
+  holdout: true
+  train_frac: 0.9
+  val_frac: 0.1
+  sft_threshold: [0.95, 1.0]
+  percentile: [0.0, 0.995]
+  min_mutant_dist: 0
+  top_quantile: 1
+  holdout_val_max_samples: 2000
+
+model:
+  structure_cif_path: null # pdg/fitness/data/structures/ube4b_af3.cif
+  full_length_input: false
+  learning_rate: 1e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.1
+  lora:
+    enabled: true
+    r: 16
+    alpha: 32
+    dropout: 0.05
+    bias: "none"
+    target_patterns:
+      - "*attn*.layernorm_qkv.1"
+      - "*attn*.out_proj"
+      - "output_heads.sequence_head.0"
+      - "output_heads.sequence_head.3"
+    modules_to_save: []
+    save_adapter_every_val: true
+
+trainer:
+  batch_size: 8
+  accumulate_grad_batches: 16
+  max_epochs: 500
+  max_steps: 2000
+  min_steps: 1000
+  log_every_n_steps: 20
+  accelerator: gpu
+  devices: 1
+  precision: bf16-mixed
+  gradient_clip_val: 1.0
+  output_dir: outputs/fitness_sft_ube4b
+  wandb_project: pdg_fitness_sft_ube4b
+  wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default

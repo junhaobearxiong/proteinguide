@@ -1,0 +1,69 @@
+# Per-Class Binary Fold Classifier Config
+
+# Experiment
+run_name: ""
+
+# Paths
+data_dir: data/fold_classifier/esm_structure_tokens/
+output_dir: outputs/fold_classifier_per_class/
+cath_root_dir: data/cathdata/
+file_list: data/fold_classifier/esm_structure_tokens/file_names.txt
+resume_ckpt_path: outputs/fold_classifier/03312025/checkpoints/epoch=70-step=26057.ckpt
+
+# CATH target codes (train one binary classifier per code)
+
+target_cath_codes: [
+  # "2.40", "3.40", "1.20", "1.10", "3.90", "3.30", "3.10", "3.20", "2.60",
+  # "2.30", "1.25", "2.170", "4.10", "3.60", "2.20", "3.55", "3.50", "2.130", "2.10", "2.160", "2.70", "2.102",
+  "2.120", "3.15", "2.50", "2.80", "2.100", "1.50", "3.80", "1.40", "3.65", "2.115", "3.75", "3.100", "3.70", "2.110", "2.150", "2.140", "2.90",
+  # "3.40.190", "2.30.110", "3.40.50", "3.30.70", "3.10.20", "1.10.287", "2.60.40", "1.25.40", "3.10.129", "2.30.30",
+  # "1.10.1510", "3.30.1060", "3.90.1030", "1.20.1440", "2.160.10", "3.40.225", "3.30.530", "3.30.429", "3.60.15", "3.10.310",
+  # "3.100.10", "2.40.155", "3.30.2430", "3.40.605", "3.30.2370", "1.20.91", "3.90.1470", "3.20.130", "3.90.290", "3.20.190",
+]
+
+# Data options
+in_memory: false
+batch_size: 96
+num_workers: 8
+val_split: 0.1
+seed: 42
+max_length: 1024
+
+# Model parameters
+d_model: 512
+nhead: 16
+num_encoder_layers: 5
+dropout: 0.2
+
+# CATH class counts (for multi-head feature sizes)
+num_c_classes: 5
+num_a_classes: 43
+num_t_classes: 1336
+
+# Training parameters
+learning_rate: 1.0e-4
+weight_decay: 0.01
+warmup_steps: 500
+max_epochs: 20
+patience: 10
+gradient_clip_val: 1.0
+accumulate_grad_batches: 16
+precision: 32-true
+save_top_k: 1
+save_every_n_epochs: 1
+
+# Per-class binary settings
+num_negatives_per_positive: 10  # if set to int K, sample K negatives per positive per split
+pos_weight: null  # if set, passed to BCEWithLogitsLoss(pos_weight)
+aggregation_type: mean
+noisy_input: true
+
+# Hardware / logging
+accelerator: gpu
+devices: 1
+wandb: true
+wandb_project: cath-classifier-per-class
+wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+debug: false
+
+

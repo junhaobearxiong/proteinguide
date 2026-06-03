@@ -1,0 +1,12 @@
+sample_dir: /abs/path/to/will_be_overridden
+dataset_name: pabp
+holdout:
+  percentile: [0.0, 0.4]
+  min_mutant_dist: 3
+  top_quantile: 0.99
+use_entire_reference_set: true
+esmfold:
+  enabled: true
+  save_pdb: true
+  reference_pdb_path: pdg/fitness/data/structures/pabp_af3.cif
+  overwrite_cache: false 

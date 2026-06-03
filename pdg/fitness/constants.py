@@ -1,0 +1,128 @@
+"""Constants for fitness prediction."""
+
+from __future__ import annotations
+from pathlib import Path
+
+from pdg.esm_utils.globals import ESM3_ALPHABET
+
+BASE_DIR = Path(__file__).parent
+DATA_DIR = BASE_DIR / "data"
+CHECKPOINTS_DIR = BASE_DIR / "checkpoints"
+OUTPUT_DIR = BASE_DIR / "outputs"
+FIGURES_DIR = BASE_DIR / "figures"
+
+# avGFP WT from https://www.uniprot.org/uniprotkb/P42212/entry
+# Starting from 2nd residue since the fitness dataset starts from 2nd residue
+GFP_WT: str = (
+    "SKGEELFTGVVPILVELDGDVNGHKFSVSGEGEGDATYGKLTLKFICTTGKLPVPWPTLVTTFSYGVQCFSRYPDHMKQHDFFKSAMPEGYVQERTIFFKDDGNYKTRAEVKFEGDTLVNRIELKGIDFKEDGNILGHKLEYNYNSHNVYIMADKQKNGIKVNFKIRHNIEDGSVQLADHYQQNTPIGDGPVLLPDNHYLSTQSALSKDPNEKRDHMVLLEFVTAAGITHGMDELYK"
+)
+
+# CreiLOV WT as specified in the first row of the raw csv file
+CREILOV_WT: str = (
+    "MAGLRHTFVVADATLPDCPLVYASEGFYAMTGYGPDEVLGHNARFLQGEGTDPKEVQKIRDAIKKGEACSVRLLNYRKDGTPFWNLLTVTPIKTPDGRVSKFVGVQVDVTSKTEGKALA"
+)
+
+# AAV2 VP1, positions 561–588
+AAV_WT: str = "DEEEIRTTNPVATEQYGSVSTNLQRGNR"
+
+GB1_WT: str = (
+    "MEKEKKVKYFLRKSAFGLASVSAAFLVGSTVFAVDSPIEDTPIIRNGGELTNLLGNSETTLALRNEESATADLTAAAVADTVAAAAAENAGAAAWEAAAAADALAKAKADALKEFNKYGVSDYYKNLINNAKTVEGIKDLQAQVVESAKKARISEATDGLSDFLKSQTPAEDTVKSIELAEAKVLANRELDKYGVSDYHKNLINNAKTVEGVKELIDEILAALPKTDQYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTEKPEVIDASELTPAVTTYKLVINGKTLKGETTTKAVDAETAEKAFKQYANDNGVDGVWTYDDATKTFTVTEMVTEVPGDAPTEPEKPEASIPLVPLTPATPIAKDDAKKDDTKKEDAKKPEAKKDDAKKAETLPTTGEGSNPFFTAAALAVMAGAGALAVASKRKED"
+)
+# P04147
+PABP_WT: str = (
+    "MADITDKTAEQLENLNIQDDQKQAATGSESQSVENSSASLYVGDLEPSVSEAHLYDIFSPIGSVSSIRVCRDAITKTSLGYAYVNFNDHEAGRKAIEQLNYTPIKGRLCRIMWSQRDPSLRKKGSGNIFIKNLHPDIDNKALYDTFSVFGDILSSKIATDENGKSKGFGFVHFEEEGAAKEAIDALNGMLLNGQEIYVAPHLSRKERDSQLEETKAHYTNLYVKNINSETTDEQFQELFAKFGPIVSASLEKDADGKLKGFGFVNYEKHEDAVKAVEALNDSELNGEKLYVGRAQKKNERMHVLKKQYEAYRLEKMAKYQGVNLFVKNLDDSVDDEKLEEEFAPYGTITSAKVMRTENGKSKGFGFVCFSTPEEATKAITEKNQQIVAGKPLYVAIAQRKDVRRSQLAQQIQARNQMRYQQATAAAAAAAAGMPGQFMPPMFYGVMPPRGVPFNGPNPQQMNPMGGMPKNGMPPQFRNGPVYGVPPQGGFPRNANDNNQFYQQKQRQALGEQLYKKVSAKTSNEEAAGKITGMILDLPPQEVFPLLESDELFEQHYKEASAAYESFKKEQEQQTEQA"
+)
+# Q9ES00, UBE4B_MOUSE, 102 residues in the C terminus
+UBE4B_WT: str = (
+    "MEELSADEIRRRRLARLAGGQTSQPTTPLTSPQRENPPGPPIAASAPGPSQSLGLNVHNMTPATSPIGAAGVAHRSQSSEGVSSLSSSPSNSLETQSQSLSRSQSMDIDGVSCEKSMSQVDVDSGIENMEVDENDRREKRSLSDKEPSSGPEVSEEQALQLVCKIFRVSWKDRDRDVIFLSSLSAQFKQNPKEVFSDFKDLIGQILMEVLMMSTQTRDENPFASLTATSQPIATAARSPDRNLMLNTGSSSGTSPMFCNMGSFSTSSLSSLGASGGASNWDSYSDHFTIETCKETDMLNYLIECFDRVGIEEKKAPKMCSQPAVSQLLSNIRSQCISHTALVLQGSLTQPRSLQQPSFLVPYMLCRNLPYGFIQELVRTTHQDEEVFKQIFIPILQGLALAAKECSLESDYFKYPLMALGELCETKFGKTHPMCNLVASLPLWLPKSLSPGSGRELQRLSYLGAFFSFSVFAEDDAKVVEKYFSGPAITLENTRVVSQSLQHYLELGRQELFKILHSILLNGETREAALSYMAALVNANMKKAQMQADDRLVSTDGFMLNLLWVLQQLSTKIKLETVDPTYIFHPRCRITLPNDETRINATMEDVNERLTELYGDQPPFSEPKFPTECFFLTLHAHHLSILPSCRRYIRRLRAIRELNRTVEDLKNNESQWKDSPLATRHREMLKRCKTQLKKLVRCKACADAGLLDESFLRRCLNFYGLLIQLMLRILDPAYPDVTLPLNSEVPKVFAALPEFYVEDVAEFLFFIVQYSPQVLYEPCTQDIVMFLVVMLCNQNYIRNPYLVAKLVEVMFMTNPSVQPRTQKFFEMIENHPLSTKLLVPSLMKFYTDVEHTGATSEFYDKFTIRYHISTIFKSLWQNIAHHGTFMEEFNSGKQFVRYINMLINDTTFLLDESLESLKRIHEVQEEMKNKEQWDQLPRDQQQARQSQLAQDERVSRSYLALATETVDMFHLLTKQVQKPFLRPELGPRLAAMLNFNLQQLCGPKCRDLKVENPEKYGFEPKKLLDQLTDIYLQLDCARFAKAIADDQRSYSKELFEEVISKMRKAGIKSTIAIEKFKLLAEKVEEIVAKNARAEIDYSDAPDEFRDPLMDTLMTDPVRLPSGTVMDRSIILRHLLNSPTDPFNRQMLTESMLEPVPELKEQIQAWMREKQSSDH"
+    # "IEKFKLLAEKVEEIVAKNARAEIDYSDAPDEFRDPLMDTLMTDPVRLPSGTIMDRSIILRHLLNSPTDPFNRQTLTESMLEPVPELKEQIQAWMREKQNSDH"  # UBE4B WT
+)
+
+# Use the last position of the alphabet for <mask>
+# since we will not have `X` in the input
+GFP_ORACLE_ALPHABET = "ARNDCQEGHILKMFPSTWYVX"
+CREILOV_ORACLE_ALPHABET = "ACDEFGHIKLMNPQRSTVWYX"
+
+STRUCTURE_CIF_PATHS = {}
+for dataset_name in ["gfp", "creilov", "aav", "ube4b", "gb1", "pabp"]:
+    STRUCTURE_CIF_PATHS[dataset_name] = str(
+        DATA_DIR / "structures" / f"{dataset_name.lower()}_af3.cif"
+    )
+
+
+def get_default_alphabet(dataset_name: str) -> str:
+    """
+    Get the default alphabet for a dataset.
+    Since we used existing oracles for gfp, creilov, and aav
+    we will use their default alphabets.
+    """
+    if dataset_name == "creilov":
+        return CREILOV_ORACLE_ALPHABET
+    else:
+        return GFP_ORACLE_ALPHABET
+
+
+def get_default_to_esm_mapping(dataset_name: str) -> dict:
+    """Get the mapping from default alphabet to ESM3 alphabet for a dataset."""
+    alphabet = get_default_alphabet(dataset_name)
+    default_to_esm_mapping = {}
+    for i, c in enumerate(alphabet):
+        if c != "X":
+            default_to_esm_mapping[i] = ESM3_ALPHABET.index(c)
+        else:
+            default_to_esm_mapping[i] = ESM3_ALPHABET.index("<mask>")
+    return default_to_esm_mapping
+
+
+def get_esm_to_default_mapping(dataset_name: str) -> dict:
+    """
+    Get the mapping from ESM3 token indices to default alphabet indices for a dataset.
+    """
+    default_to_esm = get_default_to_esm_mapping(dataset_name)
+    return {v: k for k, v in default_to_esm.items()}
+
+
+def get_structure_cif_path(dataset_name: str) -> str | None:
+    """Get the structure CIF path for a dataset, or None if not available."""
+    # Structure CIF file paths mapping for each dataset
+    return STRUCTURE_CIF_PATHS.get(dataset_name.lower())
+
+
+def get_wt_seq(dataset_name: str) -> str:
+    if dataset_name == "gfp":
+        return GFP_WT
+    elif dataset_name == "creilov":
+        return CREILOV_WT
+    elif dataset_name == "aav":
+        return AAV_WT
+    elif dataset_name == "ube4b":
+        return UBE4B_WT
+    elif dataset_name == "gb1":
+        return GB1_WT
+    elif dataset_name == "pabp":
+        return PABP_WT
+    else:
+        raise ValueError(f"Unknown dataset: {dataset_name}")
+
+
+def get_mutated_region(dataset_name: str) -> str:
+    if dataset_name == "gfp":
+        return [0, 237]
+    elif dataset_name == "creilov":
+        return [0, 119]
+    elif dataset_name == "aav":
+        return [0, 28]
+    elif dataset_name == "ube4b":
+        return [1069, 1173]
+    elif dataset_name == "gb1":
+        return [264, 280]
+    elif dataset_name == "pabp":
+        return [114, 210]
+    else:
+        raise ValueError(f"Unknown dataset: {dataset_name}")
+
+
+def get_wt_seq_mutated_region(dataset_name: str) -> str:
+    wt_seq = get_wt_seq(dataset_name)
+    mutated_region = get_mutated_region(dataset_name)
+    return wt_seq[mutated_region[0] : mutated_region[1]]

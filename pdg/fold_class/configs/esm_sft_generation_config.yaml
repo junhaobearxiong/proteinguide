@@ -1,0 +1,36 @@
+output_dir: "outputs/generated/baselines/esm_sft"
+
+sampler_name: "esm_sft"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  # You can specify multiple configurations to run sequentially
+  - x1_temp: 0.7
+    max_batch_size: 96
+  # - x1_temp: 0.5
+  #   max_batch_size: 96
+  - x1_temp: 0.3
+    max_batch_size: 96
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/fold_classifier/selected_cath_codes.json"
+
+# SFT checkpoints
+sft_ckpt_search:
+  runs_base_dir: outputs/esm3_cath_sft
+  search_suffix: lora_r16_5k_steps
+
+# Generation tasks
+generation:
+  # Architecture-level generation
+  - level: "A"
+    codes: "all" 
+    samples_per_code: 100
+  
+  # Topology-level generation
+  - level: "T"
+    codes: "all"
+    samples_per_code: 100

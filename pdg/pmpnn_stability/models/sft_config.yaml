@@ -1,0 +1,37 @@
+# PMPNN SFT Training Configuration
+
+# Run name (unique identifier for this training run)
+# If not specified, will auto-generate with timestamp: sft_run_YYYYMMDD_HHMMSS
+run_name: "20250901_sft_lr1e-5_wd1e-2"
+
+# Training (SFT-specific parameters)
+num_epochs: 10
+min_steps: 500  # Lightning Trainer will run at least this many optimization steps before stopping
+learning_rate: 1e-5  # Lower than original NoamOpt peak (~1e-3)
+weight_decay: 1e-2   # AdamW weight decay
+warmup_steps: 500    # Shorter warmup than original (4000)
+gradient_clip_val: 1.0  # Enable gradient clipping
+backbone_noise: 0.2
+dropout: 0.1
+
+# Data
+rocklin_seed: 42
+rocklin_train_fraction: 1.0  # Train/val split used when use_full_rocklin_dataset=true (val fraction = 1 - this)
+eval_on_original_val: true
+use_full_rocklin_dataset: false  # If true, use ALL Rocklin proteins for training
+
+# Paths  
+path_for_outputs: "outputs/sft_outputs"
+path_for_training_data: "/data/ProteinMPNN/training/pdb_2021aug02"
+
+# Checkpointing
+save_every_n_epochs: 1
+
+# Logging
+wandb_project: "pmpnn_sft"
+wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+
+# Lightning settings (usually don't need to change)
+accelerator: "auto"
+devices: "auto" 
+precision: "16-mixed"

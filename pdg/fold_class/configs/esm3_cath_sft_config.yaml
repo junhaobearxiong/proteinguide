@@ -1,0 +1,66 @@
+# ESM3 CATH SFT Training Config
+
+# Experiment
+run_name: "r16_5k_steps"
+
+# Paths
+data_dir: data/fold_classifier/esm_structure_tokens/
+output_dir: outputs/esm3_cath_sft/
+cath_root_dir: data/cathdata/
+file_list: data/fold_classifier/esm_structure_tokens/file_names.txt
+
+
+target_cath_codes: [
+  "3.40.30", "2.40.70", "2.60.120", "1.10.490", "2.40.10", "3.20.20"
+]
+
+
+# Resume training
+resume_ckpt_path: null  # Path to checkpoint to resume training from
+
+# Data options
+in_memory: false
+batch_size: 4
+num_workers: 8
+val_split: 0.1
+
+# Training parameters
+learning_rate: 1e-4
+weight_decay: 0.0
+warmup_ratio: 0.1
+min_steps: 500
+max_steps: 5000
+max_epochs: 1000000
+patience: 5
+gradient_clip_val: 1.0
+accumulate_grad_batches: 16
+save_top_k: 1
+save_every_n_epochs: 1
+max_length: 1024
+
+# LoRA parameters
+lora:
+  enabled: True
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  bias: "none"
+  target_patterns:
+    - "*attn*.layernorm_qkv.1"
+    - "*attn*.out_proj"
+    - "output_heads.structure_head.0"
+    - "output_heads.structure_head.3"
+  modules_to_save: []
+  save_adapter_every_val: true
+
+# Hardware settings
+accelerator: gpu
+devices: 1
+precision: bf16-mixed  # Options: 16-mixed, 32-true, bf16-mixed, etc.
+
+# Miscellaneous
+seed: 42
+wandb: true
+wandb_project: esm3-cath-sft
+wandb_entity: null  # Set to your W&B entity (username or team) or leave null to use your default
+debug: false  # Fast dev run for debugging

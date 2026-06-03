@@ -1,0 +1,46 @@
+output_dir: "outputs/generated/guided"
+
+sampler_name: "guided"
+
+# Sampling hyperparameters to sweep
+sampling_configs:
+  # You can specify multiple configurations to run sequentially
+  - dt: 0.005
+    stochasticity: 20
+    x1_temp: 0.7
+    guide_temp: 0.01
+    max_batch_size: 80
+    sum_level: false
+  - dt: 0.005
+    stochasticity: 0
+    x1_temp: 0.7
+    guide_temp: 0.01
+    max_batch_size: 80
+    sum_level: false
+  
+# Model configs
+models:
+  fold_classifier_path: "outputs/fold_classifier/04012025_noisy/checkpoints/epoch=146-step=53949.ckpt"
+
+# Dataset configs
+dataset: 
+  seed: 42
+  length_distribution_file: "data/metric_factory/features/D_FS_afdb_cath_codes.pth"
+  cath_code_frequency_groups_file: "data/fold_classifier/selected_cath_codes.json"
+
+# Generation tasks
+generation:
+  # # Example structures generation
+  # - level: "custom"
+  #   codes: ["1.10", "1.25", "2.60.40", "2.60", "2.60.120", "3.40", "2.115", "3.30.70", "2.80", "2.40.50"]
+  #   samples_per_code: 100
+
+  # Architecture-level generation
+  - level: "A"
+    codes: "all" 
+    samples_per_code: 100
+  
+  # Topology-level generation
+  - level: "T"
+    codes: "all"
+    samples_per_code: 100

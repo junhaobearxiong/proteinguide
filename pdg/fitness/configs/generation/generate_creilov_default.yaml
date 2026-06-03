@@ -1,0 +1,11 @@
+sampler_name: default
+dataset_name: creilov
+output_dir: outputs/generated/
+run_name: creilov_medium
+num_samples: 256
+batch_size: 64
+mask_fraction: [1.0]
+sampling:
+  x1_temp: 0.7
+  num_steps: null
+metrics_config_path: configs/metrics/creilov_large.yaml
